@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WebGPU vs WebGL — Point Cloud Benchmark</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="canvas-container"></div>
+
+    <aside id="hud">
+      <header class="hud-header">
+        <span class="hud-icon">⬡</span>
+        <h1 class="hud-title">PCD Benchmark</h1>
+      </header>
+
+      <div class="hud-divider"></div>
+
+      <!-- Active renderer -->
+      <div class="hud-row">
+        <span class="hud-label">Renderer</span>
+        <span id="renderer-badge" class="renderer-badge renderer-badge--webgl">WebGL</span>
+      </div>
+
+      <!-- Live point count -->
+      <div class="hud-row">
+        <span class="hud-label">Points (set)</span>
+        <span class="hud-value" id="point-count-display">1 000 000</span>
+      </div>
+
+      <!-- Points actually rendered this frame — from renderer.info -->
+      <div class="hud-row">
+        <span class="hud-label">Points (drawn)</span>
+        <span class="hud-value" id="rendered-pts">—</span>
+      </div>
+
+      <div class="hud-divider"></div>
+
+      <!-- Renderer toggle -->
+      <button id="toggle-btn" class="btn btn--renderer">
+        <span id="btn-label">Switch to WebGPU</span>
+      </button>
+
+      <!-- WebGPU status -->
+      <div id="webgpu-status" class="status-badge status-badge--checking">
+        <span class="status-dot"></span>
+        <span id="status-text">Detecting WebGPU…</span>
+      </div>
+
+      <div class="hud-divider"></div>
+
+      <!-- Point count presets -->
+      <span class="hud-label" style="margin-bottom:2px">Point Count</span>
+      <div class="preset-grid">
+        <button class="btn-preset" data-count="250000">250K</button>
+        <button class="btn-preset" data-count="500000">500K</button>
+        <button class="btn-preset btn-preset--active" data-count="1000000">1M</button>
+        <button class="btn-preset" data-count="2000000">2M</button>
+        <button class="btn-preset" data-count="3000000">3M</button>
+        <button class="btn-preset" data-count="5000000">5M</button>
+        <button class="btn-preset" data-count="10000000">10M</button>
+        <button class="btn-preset" data-count="20000000">20M</button>
+      </div>
+
+      <p class="hint-text">↑ Change count, then switch<br>renderer to compare FPS</p>
+    </aside>
+
+    <!-- Loading / rebuilding overlay -->
+    <div id="loading-overlay">
+      <div class="loading-content">
+        <div class="loading-spinner"></div>
+        <p class="loading-text" id="loading-text">Generating point cloud…</p>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

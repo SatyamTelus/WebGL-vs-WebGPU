@@ -1,0 +1,21 @@
+{
+  "name": "webgpu-webgl-benchmark",
+  "version": "1.0.0",
+  "description": "WebGPU vs WebGL renderer benchmark with dense point cloud",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "three": "^0.170.0",
+    "stats.js": "^0.17.0"
+  },
+  "devDependencies": {
+    "@types/stats.js": "^0.17.3",
+    "@types/three": "^0.170.0",
+    "typescript": "^5.6.2",
+    "vite": "^5.4.8"
+  }
+}

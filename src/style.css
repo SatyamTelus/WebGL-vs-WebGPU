@@ -1,0 +1,315 @@
+/* =========================================================
+   Base reset & typography
+   ========================================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --color-bg: #030308;
+  --color-surface: rgba(8, 12, 28, 0.86);
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-text: #e8eaf6;
+  --color-text-muted: rgba(232, 234, 246, 0.45);
+  --color-webgl: #ff7b32;
+  --color-webgpu: #5c9fff;
+  --color-success: #4caf7d;
+  --color-warning: #f5a623;
+  --color-error: #f44336;
+  --font: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace;
+  --radius: 10px;
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.65);
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--color-bg);
+  font-family: var(--font);
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* =========================================================
+   Canvas container
+   ========================================================= */
+#canvas-container {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+}
+
+#canvas-container canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+}
+
+/* =========================================================
+   HUD Panel
+   ========================================================= */
+#hud {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 10;
+  width: 244px;
+  background: var(--color-surface);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.hud-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hud-icon {
+  font-size: 17px;
+  color: var(--color-webgpu);
+  line-height: 1;
+}
+
+.hud-title {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hud-divider {
+  height: 1px;
+  background: var(--color-border);
+  margin: 0 -2px;
+}
+
+.hud-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 20px;
+}
+
+
+.hud-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.hud-value {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text);
+  font-variant-numeric: tabular-nums;
+}
+
+/* =========================================================
+   Renderer badge
+   ========================================================= */
+.renderer-badge {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 4px;
+  transition: background 0.3s, color 0.3s, border-color 0.3s;
+}
+
+.renderer-badge--webgl {
+  background: rgba(255, 123, 50, 0.15);
+  color: var(--color-webgl);
+  border: 1px solid rgba(255, 123, 50, 0.3);
+}
+
+.renderer-badge--webgpu {
+  background: rgba(92, 159, 255, 0.15);
+  color: var(--color-webgpu);
+  border: 1px solid rgba(92, 159, 255, 0.3);
+}
+
+/* =========================================================
+   Buttons
+   ========================================================= */
+.btn {
+  display: block;
+  width: 100%;
+  padding: 8px 12px;
+  font-family: var(--font);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.1s, background 0.3s;
+  text-align: center;
+}
+
+.btn:active  { transform: scale(0.97); }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+.btn--renderer {
+  background: linear-gradient(135deg, #3a6abf 0%, #2a4f96 100%);
+  color: #fff;
+}
+
+.btn--renderer:hover:not(:disabled) { opacity: 0.85; }
+.btn--renderer.mode-webgpu { background: linear-gradient(135deg, #bf6a3a 0%, #964e2a 100%); }
+
+/* =========================================================
+   Point count preset grid
+   ========================================================= */
+.preset-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+}
+
+.btn-preset {
+  padding: 6px 4px;
+  font-family: var(--font);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  border: 1px solid var(--color-border);
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: background 0.18s, color 0.18s, border-color 0.18s;
+}
+
+.btn-preset:hover {
+  background: rgba(255, 255, 255, 0.10);
+  color: var(--color-text);
+}
+
+.btn-preset--active {
+  background: rgba(92, 159, 255, 0.15);
+  color: var(--color-webgpu);
+  border-color: rgba(92, 159, 255, 0.35);
+}
+
+.btn-preset:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* =========================================================
+   Hint text
+   ========================================================= */
+.hint-text {
+  font-size: 9px;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+  text-align: center;
+  letter-spacing: 0.02em;
+}
+
+/* =========================================================
+   Status badge
+   ========================================================= */
+.status-badge {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.status-badge--checking .status-dot { background: var(--color-warning); animation: pulse 1.2s ease-in-out infinite; }
+.status-badge--checking             { color: var(--color-warning); }
+
+.status-badge--available .status-dot { background: var(--color-success); }
+.status-badge--available              { color: var(--color-success); }
+
+.status-badge--unavailable .status-dot { background: var(--color-error); }
+.status-badge--unavailable              { color: var(--color-error); }
+
+/* =========================================================
+   Stats.js wrapper
+   ========================================================= */
+#stats-container {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 10;
+}
+
+/* =========================================================
+   Loading / rebuild overlay
+   ========================================================= */
+#loading-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(3, 3, 8, 0.82);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.4s ease;
+}
+
+#loading-overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.loading-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.loading-spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid rgba(92, 159, 255, 0.18);
+  border-top-color: var(--color-webgpu);
+  border-radius: 50%;
+  animation: spin 0.85s linear infinite;
+}
+
+.loading-text {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+}
+
+/* =========================================================
+   Animations
+   ========================================================= */
+@keyframes spin  { to { transform: rotate(360deg); } }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
